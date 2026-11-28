@@ -152,6 +152,10 @@ tr.clickable:hover td { background: var(--orange-soft); }
 .login-card { width: 100%; max-width: 380px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
 .login-card h1 { margin: 12px 0 0; font-size: 24px; }
 .login-card p { margin: 0 0 8px; }
+.password { position: relative; }
+.password input { width: 100%; padding-right: 42px; }
+.eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px 6px; color: var(--muted); display: grid; }
+.eye:hover { color: var(--orange); }
 
 /* ---------- text ---------- */
 .muted { color: var(--muted); }

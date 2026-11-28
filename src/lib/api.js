@@ -3,16 +3,30 @@ import { supabase } from './supabase'
 
 const API = import.meta.env.VITE_API_URL
 
+const RETRY_FOR_MS = 60000
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+// Retries for up to a minute while the free server wakes up or restarts.
 async function call(path, options = {}) {
-  const { data } = await supabase.auth.getSession()
-  const headers = { ...options.headers, Authorization: `Bearer ${data.session?.access_token}` }
-  const res = await fetch(API + path, { ...options, headers })
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}))
-    const detail = typeof body.detail === 'string' ? body.detail : `Request failed (${res.status})`
-    throw new Error(detail)
+  const started = Date.now()
+  for (;;) {
+    const { data } = await supabase.auth.getSession()
+    const headers = { ...options.headers, Authorization: `Bearer ${data.session?.access_token}` }
+    const res = await fetch(API + path, { ...options, headers }).catch(() => null)
+    const waking = !res || [502, 503, 504].includes(res.status)
+    if (waking && Date.now() - started < RETRY_FOR_MS) {
+      await wait(3000)
+      continue
+    }
+    if (!res) throw new Error('Server is not reachable. Try again in a minute.')
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      const error = new Error(typeof body.detail === 'string' ? body.detail : `Request failed (${res.status})`)
+      error.status = res.status
+      throw error
+    }
+    return res
   }
-  return res
 }
 
 function send(method) {

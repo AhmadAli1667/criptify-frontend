@@ -1,5 +1,5 @@
 // Root: shows Login until signed in, then the sidebar + the selected page.
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { api } from './lib/api'
 import Login from './components/Login'
@@ -23,22 +23,22 @@ export default function App() {
   }, [])
 
   const userId = session?.user.id
+  const loadMe = useCallback(() => {
+    setError('')
+    api.get('/users/me').then(setMe).catch((e) => {
+      // A rejected login ends the session; anything else (server asleep) keeps you signed in.
+      if (e.status === 401) supabase.auth.signOut()
+      else setError(e.message)
+    })
+  }, [])
+
   useEffect(() => {
     setMe(null)
-    setError('')
     setPage('files')
-    if (userId) api.get('/users/me').then(setMe).catch((e) => setError(e.message))
-  }, [userId])
+    if (userId) loadMe()
+  }, [userId, loadMe])
 
   if (!session) return <Login />
-  if (error && !me) {
-    return (
-      <div className="center">
-        <p className="muted">{error}</p>
-        <button className="ghost" onClick={() => supabase.auth.signOut()}>Log out</button>
-      </div>
-    )
-  }
 
   // Until the server answers, show the page with what the session already knows.
   const user = me || { email: session.user.email, tier: null }
@@ -54,7 +54,15 @@ export default function App() {
   return (
     <div className="layout">
       <Sidebar me={user} page={page} setPage={setPage} />
-      <main className="content">{pages[page]}</main>
+      <main className="content">
+        {error && (
+          <div className="glass card row spread">
+            <span className="note">{error}</span>
+            <button onClick={loadMe}>Retry</button>
+          </div>
+        )}
+        {pages[page]}
+      </main>
     </div>
   )
 }
