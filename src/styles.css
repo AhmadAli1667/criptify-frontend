@@ -54,8 +54,8 @@ body {
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; }
 .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
 
-.brand { font-weight: 700; letter-spacing: 2px; font-size: 15px; }
-.brand span { color: var(--orange); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 2px; font-size: 16px; color: #fff; }
+.brand img { width: 34px; height: 34px; }
 
 .nav { text-align: left; background: none; border-color: transparent; }
 .nav:hover { background: var(--glass); }

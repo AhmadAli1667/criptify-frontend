@@ -1,7 +1,6 @@
 // Login / sign-up screen (Supabase Auth). Also wakes the backend while you type.
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
-import Animation from './Animation'
 import Brand from './Brand'
 import ServerStatus from './ServerStatus'
 
@@ -25,7 +24,6 @@ export default function Login() {
   return (
     <div className="login">
       <form className="glass login-card" onSubmit={submit}>
-        <Animation name="mascot" size={130} />
         <Brand />
         <h1>{mode === 'login' ? 'Welcome back' : 'Create account'}</h1>
         <p className="muted">Encrypted files. Shared permissions.</p>
