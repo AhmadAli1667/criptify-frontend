@@ -25,30 +25,35 @@ export default function App() {
   const userId = session?.user.id
   useEffect(() => {
     setMe(null)
+    setError('')
+    setPage('files')
     if (userId) api.get('/users/me').then(setMe).catch((e) => setError(e.message))
   }, [userId])
 
   if (!session) return <Login />
-  if (!me) {
+  if (error && !me) {
     return (
       <div className="center">
-        <p className="muted">{error || 'Connecting to server…'}</p>
-        {error && <button className="ghost" onClick={() => supabase.auth.signOut()}>Log out</button>}
+        <p className="muted">{error}</p>
+        <button className="ghost" onClick={() => supabase.auth.signOut()}>Log out</button>
       </div>
     )
   }
+
+  // Until the server answers, show the page with what the session already knows.
+  const user = me || { email: session.user.email, tier: null }
 
   const pages = {
     files: <FilesPage />,
     requests: <RequestsPage />,
     inbox: <InboxPage />,
-    broadcasts: <BroadcastsPage me={me} />,
+    broadcasts: <BroadcastsPage me={user} />,
     admin: <AdminPage />,
   }
 
   return (
     <div className="layout">
-      <Sidebar me={me} page={page} setPage={setPage} />
+      <Sidebar me={user} page={page} setPage={setPage} />
       <main className="content">{pages[page]}</main>
     </div>
   )

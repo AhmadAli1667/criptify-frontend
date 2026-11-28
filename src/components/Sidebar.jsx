@@ -30,7 +30,7 @@ export default function Sidebar({ me, page, setPage }) {
           <div className="avatar">{me.email[0].toUpperCase()}</div>
           <div>
             <div className="user-email">{me.email}</div>
-            <div className="muted small">Tier {me.tier} · {TIERS[me.tier]}</div>
+            <div className="muted small">{me.tier ? `Tier ${me.tier} · ${TIERS[me.tier]}` : 'Loading tier…'}</div>
           </div>
         </div>
         <button className="ghost" onClick={() => supabase.auth.signOut()}>Log out</button>
