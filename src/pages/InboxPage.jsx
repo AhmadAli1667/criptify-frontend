@@ -30,7 +30,7 @@ export default function InboxPage() {
                 <tr key={r.id}>
                   <td>{r.files.name}</td>
                   <td>{r.requester.email}</td>
-                  <td className="muted">{r.reason || '—'}</td>
+                  <td className="muted">{r.reason || '-'}</td>
                   <td>{r.escalation_level ? <span className="badge pending">tier {r.approver_tier}</span> : 'owner'}</td>
                   <td className="muted">{formatDate(r.created_at)}</td>
                   <td>

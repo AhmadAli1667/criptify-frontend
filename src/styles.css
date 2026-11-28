@@ -55,7 +55,7 @@ body {
 .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
 
 .brand { font-weight: 700; letter-spacing: 2px; font-size: 15px; }
-.brand span { color: var(--orange); margin: 0 4px; }
+.brand span { color: var(--orange); }
 
 .nav { text-align: left; background: none; border-color: transparent; }
 .nav:hover { background: var(--glass); }
@@ -110,7 +110,34 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .badge.pending { background: var(--orange-soft); color: var(--orange); }
 .badge.approved { background: rgba(61, 220, 132, 0.12); color: var(--green); }
 .badge.denied { background: rgba(255, 77, 77, 0.12); color: var(--red); }
-.badge.mine { background: rgba(255, 255, 255, 0.08); color: var(--muted); margin-left: 6px; }
+.badge.yours, .badge.expired { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+.badge.locked { background: rgba(255, 77, 77, 0.12); color: var(--red); }
+.badge.unlocked { background: rgba(61, 220, 132, 0.12); color: var(--green); }
+
+/* ---------- file details pop-up ---------- */
+tr.clickable { cursor: pointer; transition: background 0.15s; }
+tr.clickable:hover td { background: var(--orange-soft); }
+.overlay {
+  position: fixed; inset: 0; z-index: 10; padding: 16px;
+  display: grid; place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.modal {
+  position: relative; width: 100%; max-width: 460px; padding: 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  background: rgba(20, 20, 20, 0.85);
+}
+.modal .close { position: absolute; top: 12px; right: 12px; background: none; border: none; color: var(--muted); }
+.modal-title { margin: 0; font-size: 20px; word-break: break-all; }
+.modal .primary { width: 100%; }
+.details { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 8px 0; text-align: left; font-size: 14px; }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+.ask { width: 100%; }
+.animation { flex-shrink: 0; }
+.login-card .animation { margin: 0 auto; }
+.empty { display: flex; flex-direction: column; align-items: center; padding: 20px; }
 
 /* ---------- server status ---------- */
 .server { display: flex; align-items: center; gap: 8px; background: none; border: none; padding: 0; font-size: 12px; color: var(--muted); }

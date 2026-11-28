@@ -17,8 +17,8 @@ export default function AuditTable({ rows }) {
           <tr key={r.id} className={ALERTS.includes(r.action) ? 'alert' : ''}>
             <td className="muted">{formatDate(r.created_at)}</td>
             <td><code>{r.action}</code></td>
-            <td>{r.profiles?.email || '—'}</td>
-            <td>{r.files?.name || '—'}</td>
+            <td>{r.profiles?.email || '-'}</td>
+            <td>{r.files?.name || '-'}</td>
             <td className="muted">{r.detail}</td>
           </tr>
         ))}

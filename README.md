@@ -1,7 +1,7 @@
-# Secure Share — Frontend
+# Criptify Frontend
 
-React + Vite interface for Secure Share. Black and orange glass theme.
-Backend: [secure-share-backend](https://github.com/AhmadAli1667/secure-share-backend)
+React + Vite interface for Criptify. Black and orange glass theme.
+Backend: [criptify-backend](https://github.com/AhmadAli1667/criptify-backend)
 
 ## Pages
 

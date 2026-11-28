@@ -1,6 +1,7 @@
 // Left navigation: brand, pages (Admin only for tier 3), current user, logout.
 import { supabase } from '../lib/supabase'
 import { TIERS } from '../lib/format'
+import Brand from './Brand'
 import ServerStatus from './ServerStatus'
 
 const PAGES = [
@@ -14,7 +15,7 @@ const PAGES = [
 export default function Sidebar({ me, page, setPage }) {
   return (
     <aside className="sidebar glass">
-      <div className="brand">SECURE<span>·</span>SHARE</div>
+      <Brand />
 
       <nav>
         {PAGES.filter((p) => !p.tier || me.tier >= p.tier).map((p) => (

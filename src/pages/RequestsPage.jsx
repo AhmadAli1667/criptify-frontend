@@ -24,8 +24,8 @@ function RequestRow({ r }) {
     <tr>
       <td>{r.files.name}</td>
       <td><StatusBadge status={r.status} /></td>
-      <td className="muted">{r.escalation_level ? `escalated ×${r.escalation_level}` : '—'}</td>
-      <td>{r.expires_at ? <Countdown until={r.expires_at} /> : '—'}</td>
+      <td className="muted">{r.escalation_level ? `escalated ×${r.escalation_level}` : '-'}</td>
+      <td>{r.expires_at ? <Countdown until={r.expires_at} /> : '-'}</td>
       <td className="muted">{formatDate(r.created_at)}</td>
       <td>
         {active && <button className="primary" onClick={open}>Get token & download</button>}
