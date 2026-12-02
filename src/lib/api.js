@@ -68,6 +68,17 @@ export const api = {
     return { integrity: res.headers.get('X-Integrity'), signature: res.headers.get('X-Signature') }
   },
 
+  // Fetches a file for the in-app viewer. Never saved to disk.
+  async preview(fileId, token) {
+    const headers = token ? { 'X-Access-Token': token } : {}
+    const res = await call(`/files/${fileId}/preview`, { headers, cache: 'no-store' })
+    return {
+      blob: await res.blob(),
+      integrity: res.headers.get('X-Integrity'),
+      signature: res.headers.get('X-Signature'),
+    }
+  },
+
   // Health check. Also wakes the sleeping Render server.
   wake: () => fetch(API + '/').then((r) => r.ok).catch(() => false),
 }
